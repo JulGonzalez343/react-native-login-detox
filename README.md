@@ -1,6 +1,164 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 LoginApp - React Native con Detox E2E Testing
 
-# Getting Started
+Una aplicación de login simple desarrollada en React Native con integración completa de Detox para testing End-to-End.
+
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
+
+- **Node.js** (v16 o superior)
+- **Java Development Kit (JDK)** (v11 o superior)
+- **Android Studio** con Android SDK
+- **Android Emulator** configurado
+- **React Native CLI** (`npm install -g @react-native-community/cli`)
+
+### Configuración del entorno Android
+
+1. **Variables de entorno** (agregar al PATH):
+```bash
+ANDROID_HOME=C:\Users\[Usuario]\AppData\Local\Android\Sdk
+JAVA_HOME=C:\Program Files\Java\jdk-[version]
+```
+
+2. **Verificar instalación**:
+```bash
+adb --version
+java -version
+```
+
+### Instalación del proyecto
+
+1. **Clonar el repositorio** (o descargar):
+```bash
+git clone [url-del-repo]
+cd LoginApp
+```
+
+2. **Instalar dependencias**:
+```bash
+npm install
+```
+
+3. **Configurar emulador** (modificar `.detoxrc.js` si es necesario):
+```javascript
+// Cambiar el avdName por tu emulador
+avdName: 'TU_EMULADOR_AQUI'
+```
+
+## 🎮 Uso de la aplicación
+
+### Ejecutar la app en desarrollo
+
+```bash
+# Iniciar Metro bundler
+npm start
+
+# En otra terminal, ejecutar en Android
+npm run android
+```
+
+### Ejecutar tests E2E con Detox
+
+```bash
+# 1. Compilar la app para testing
+npm run detox:build
+
+# 2. Ejecutar los tests (asegurate de tener emulador corriendo)
+npm run detox:test
+
+# 3. Limpiar caché si hay problemas
+npm run detox:clean
+```
+
+## 📱 Funcionalidades de la App
+
+### Pantalla de Login
+- **Campo Usuario**: Input de texto para username
+- **Campo Contraseña**: Input de texto con ocultación
+- **Botón "Iniciar Sesión"**: Muestra alerta con usuario ingresado
+- **Botón "Registrarse"**: Muestra alerta de redirección
+
+### TestIDs para Detox
+- `username-input`: Campo de usuario
+- `password-input`: Campo de contraseña
+- `login-button`: Botón de login
+- `register-button`: Botón de registro
+
+## 🧪 Tests E2E incluidos
+
+1. **Verificación de elementos**: Comprueba que todos los componentes sean visibles
+2. **Interacción con inputs**: Prueba escritura en campos de texto
+3. **Funcionalidad de botones**: Verifica respuesta a toques
+4. **Limpieza de campos**: Prueba limpiar y reescribir texto
+5. **Flujo completo**: Test de interacciones múltiples
+
+## 📁 Estructura del proyecto
+
+```
+LoginApp/
+├── android/                     # Configuración Android
+│   ├── app/
+│   │   ├── build.gradle        # Configuración Detox
+│   │   └── src/androidTest/    # Tests de instrumentación
+│   ├── build.gradle            # Repositorios del proyecto
+│   └── settings.gradle         # Inclusión de Detox
+├── e2e/                        # Tests End-to-End
+│   ├── jest.config.js         # Configuración Jest para E2E
+│   └── starter.test.js        # Tests de la aplicación
+├── App.tsx                     # Componente principal
+├── .detoxrc.js                # Configuración Detox
+└── package.json               # Scripts y dependencias
+```
+
+## 🔧 Scripts disponibles
+
+```bash
+npm start          # Iniciar Metro bundler
+npm run android    # Ejecutar en Android
+npm run lint       # Ejecutar ESLint
+npm test           # Ejecutar tests unitarios
+
+# Scripts de Detox
+npm run detox:build  # Compilar app para testing
+npm run detox:test   # Ejecutar tests E2E
+npm run detox:clean  # Limpiar caché de Detox
+```
+
+## ⚠️ Troubleshooting
+
+### Error: No emulator found
+- Verificar que el emulador esté ejecutándose: `adb devices`
+- Confirmar que el `avdName` en `.detoxrc.js` coincida con tu emulador
+
+### Error: Build failed
+- Limpiar proyecto: `cd android && ./gradlew clean`
+- Verificar variables de entorno ANDROID_HOME y JAVA_HOME
+
+### Error: Detox timeout
+- Aumentar timeouts en `DetoxTest.java`
+- Verificar que Metro bundler no esté corriendo durante tests
+
+### Error: SSL/Certificate issues
+- Configurar proxy corporativo si es necesario
+- Verificar conectividad a repositorios Maven
+
+## 📚 Más información
+
+- [Documentación oficial de Detox](https://github.com/wix/Detox)
+- [React Native Testing](https://reactnative.dev/docs/testing-overview)
+- [Android Testing](https://developer.android.com/training/testing)
+
+## 👥 Contribuir
+
+1. Fork del proyecto
+2. Crear branch para feature: `git checkout -b feature/nueva-funcionalidad`
+3. Commit de cambios: `git commit -m 'Agregar nueva funcionalidad'`
+4. Push al branch: `git push origin feature/nueva-funcionalidad`
+5. Crear Pull Request
+
+## 📄 Licencia
+
+Este proyecto es para fines educativos y de demostración.
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
